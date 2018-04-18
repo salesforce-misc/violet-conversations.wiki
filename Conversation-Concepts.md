@@ -8,6 +8,9 @@ Control is by default handled at multiple levels:
 
 If a leaf element finished processing and it does not have any children then the conversation moves back up the tree (we are essentially doing a depth first traversal with the user picking branches).
 
+## Branching
+Voice scripts uniquely branch a lot. These require a conditional/case statement with additional support for repeating prompts as requested by the user. They also support misrecognition, the else logic, and needs to support the modularization rules.
+
 ## Frames
 Frames allow for the the implementation of a hierarchy in a voice conversation. They allow the user to say, go back.
 
