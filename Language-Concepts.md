@@ -1,8 +1,6 @@
 Violet Conversations are created by connecting a set of elements. 
 
-
-## Concepts
-### Conversational Flow
+## Conversational Flow
 Control is by default handled at multiple levels:
 - requests for the top-level (global for app)
 - requests that match any active elements
@@ -10,7 +8,7 @@ Control is by default handled at multiple levels:
 
 If a leaf element finished processing and it does not have any children then the conversation moves back up the tree (we are essentially doing a depth first traversal with the user picking branches).
 
-### Frames
+## Frames
 Frames allow for the the implementation of a hierarchy in a voice conversation. They allow the user to say, go back.
 
 Menus are most often branches + frames.
@@ -18,7 +16,7 @@ Menus are most often branches + frames.
 A frame is a point in the flow that the conversation will return to when the flow below the frame finishes and has nothing more to talk about. A frame could also be used to guard and area of the application from un-intentional exit. (e.g. Are you sure you want to quit, your progress will be lost).
 
 
-#### Menus with a frame
+### Menus with a frame
 Insurance Advisor does this. At the top of the app you get this question:
 
 - A: Would you like to take the assessment quiz, or get answers to common insurance questions
@@ -29,7 +27,7 @@ Insurance Advisor does this. At the top of the app you get this question:
 
 The above is a frame, since the user returned to the earlier decision point when they finished the quiz flow.
 
-#### Menu w/o a frame
+### Menu w/o a frame
 Insurance Advisor does something like this when hearing answers to insurance questions:
 
 - A: Would you like to take the assessment quiz, or get answers to common insurance questions?
@@ -40,7 +38,7 @@ Insurance Advisor does something like this when hearing answers to insurance que
 
 Not all menus are worth returning to when lower-level conversations wrap up. These menus don't have frames
 
-#### Frame w/o a menu
+### Frame w/o a menu
 You could probably think of one for any interaction that asks a question. That could be yes/no, pick from a list, a menu,  etc.
 
 Yes/No:
