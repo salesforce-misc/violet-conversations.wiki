@@ -1,7 +1,12 @@
 # Violet Design
 [[Vision]]
 
-[[Language Design]]
+[[Language Concepts]]
+
+* [Conversational Flow](Language-Design#conversational-flow)
+* [Frames](Language-Design#frames)
+
+[[Language Elements]]
 
 [[Architecture]]
 
