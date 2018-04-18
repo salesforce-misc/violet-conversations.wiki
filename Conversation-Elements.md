@@ -7,7 +7,7 @@ These are of a few types of Elements:
 * Input Elements: To define how a user could trigger an intent or potentially a software event based on some sensor data.
 * Components: That listen to the user and based on configured logic respond to the user as needed.
 
-## Menus
+## Decisions
 ```javascript
 violet.addDecision({
     ask: "..."
