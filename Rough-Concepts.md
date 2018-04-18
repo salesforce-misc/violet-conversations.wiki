@@ -17,9 +17,6 @@ Challenge: We will need to define (and implement) what happens when a user is in
 
 Q: Is there anything else to modularization than just chained branching?
 
-## Branching -> Decision
-Voice scripts uniquely branch a lot. Branching is essentially a conditional/case statement with additional support for repeating prompts as requested by the user, misrecognition and  else implementations (and needs to support the modularization rules).
-
 
 ## Forms -> Dialog
 Filling a form includes supporting:
