@@ -1,6 +1,6 @@
 Violet Conversations are created by connecting a set of elements. 
 
-## Conversational Flow
+## Flow
 Control is by default handled at multiple levels:
 - requests for the top-level (global for app)
 - requests that match any active elements
