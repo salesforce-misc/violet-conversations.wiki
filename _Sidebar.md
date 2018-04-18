@@ -1,9 +1,10 @@
 # Violet Design
-[[Vision]]
+* [[Vision]]
 
-[[Language Design]]
+* [[Language Design]]
 
-[[Architecture]]
-* [Goals](Architecture#goals)
+* [[Architecture]]
 
-[[Underlying Concepts (Rough)]]
+  * [Goals](Architecture#goals)
+
+* [[Underlying Concepts (Rough)]]
