@@ -9,7 +9,7 @@ These are of a few types of Elements:
 
 ## Menus
 ```javascript
-violet.addMenu({
+violet.addDecision({
     ask: "..."
     options: []
   })
@@ -18,14 +18,14 @@ violet.addMenu({
 
 ```xml
 /*<ask>...</ask>*/
-<menu /*framed="true"*/>
+<decision /*framed="true"*/>
 	/*<ask>...</ask>*/
-	<option>
+	<choice>
 		...
-	</option>
-	<option>
+	</choice>
+	<choice>
 		...
-	</option>
+	</choice>
 	...
-</menu>
+</decision>
 ```
