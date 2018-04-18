@@ -3,7 +3,7 @@
 
 [[Conversation Concepts]]
 
-* [Conversational Flow](Conversation-Concepts#conversational-flow)
+* [Flow](Conversation-Concepts#flow)
 * [Frames](Conversation-Concepts#frames)
 
 [[Conversation Elements]]
