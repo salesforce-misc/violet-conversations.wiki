@@ -20,6 +20,4 @@
 * [App Design](Rough-Concepts-%28Rough%29#app-design)
 * [Modularization](Rough-Concepts-%28Rough%29#modularization)
 * [Branching/Decision](Rough-Concepts-%28Rough%29#branching---decision)
-* [Frames](Rough-Concepts-%28Rough%29#frames)
 * [Forms/Dialog](Rough-Concepts-%28Rough%29#forms---dialog)
-* [Ceding Control](Rough-Concepts-%28Rough%29#ceding-control)
