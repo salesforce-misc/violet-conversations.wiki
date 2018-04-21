@@ -17,13 +17,3 @@ Challenge: We will need to define (and implement) what happens when a user is in
 
 Q: Is there anything else to modularization than just chained branching?
 
-
-## Forms -> Dialog
-Filling a form includes supporting:
-
-- 1 or more fields given at a time
-- Prompting user when 2 fields are provided but are not compatible with each other
-- Prompting user when 2 fields have been provided but not the 3rd
-
-A: No! Filling a field might just be specialized branching.
-
