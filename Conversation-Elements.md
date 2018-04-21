@@ -3,11 +3,13 @@ The Violet Framework supports building conversations composed of the elements, d
 
 These are of a few types of Elements:
 
-* Output Elements: For example, `say` and `ask`, but also eventually to support displays and device-specific directives.
-* Input Elements: To define how a user could trigger an intent or potentially a software event based on some sensor data.
+* Output Elements: To communicate to the user, these include `say` and `ask` but also will eventually to support displays and device-specific directives.
+* Input Elements: To define how a user could trigger an intent or potentially a software event based on some sensor data, these include `expecting`
 * Components: That listen to the user and based on configured logic respond to the user as needed.
 
 ## Decisions
+Most voice applications boil down to the system asking something, the user making a `decision`, saying something, and the logic following one of many `options` or branches.
+
 ```javascript
 violet.addDecision({
     ask: "..."
@@ -28,4 +30,18 @@ violet.addDecision({
 	</choice>
 	...
 </decision>
+```
+
+## Dialogs
+Voice applications often need to collect multiple inputs from a user. In web apps these are often done via Forms. 
+```javascript
+violet.addDialog({
+    ...
+  })
+```
+
+
+```xml
+<dialog>
+</dialog>
 ```
