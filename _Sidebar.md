@@ -9,6 +9,11 @@
 
 [[Conversation Elements]]
 
+* [Decisions](Conversation-Elements#decisions)
+* [Dialogs](Conversation-Elements#dialogs)
+
+[[Conversation Widgets]]
+
 [[Architecture]]
 
 * [Goals](Architecture#goals)
@@ -20,4 +25,3 @@
 
 * [App Design](Rough-Concepts#app-design)
 * [Modularization](Rough-Concepts#modularization)
-* [Forms/Dialog](Rough-Concepts#forms---dialog)
