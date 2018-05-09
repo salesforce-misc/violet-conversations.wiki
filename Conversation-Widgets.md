@@ -2,7 +2,7 @@ Widgets essentially used decisions to provide a higher level abstraction for com
 
 ## Menus
 
-## Widgets
+## Input Widgets
 
 ### Yes No
 
