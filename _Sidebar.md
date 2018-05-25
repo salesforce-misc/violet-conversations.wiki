@@ -1,4 +1,4 @@
-# Violet Design
+# Design Ideas
 [[Vision]]
 
 [[Conversation Concepts]]
