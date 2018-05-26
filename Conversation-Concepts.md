@@ -1,5 +1,14 @@
 Violet Conversations are created by connecting a set of elements. 
 
+## Utterances, Intents, and Parameters/Slots
+In a conversation, a User can say one of many utterances (phrases) that map to a single intent (action). Utterances can include a parameter (slot) from the user.
+
+## State Management
+Voice conversations consist of a set of user utterances/intents and responses back to the user. In order to support these events from the user and track where a user is in a voice script, Violet needs to track and manage the users' conversational state.
+
+## Branching
+Voice scripts uniquely branch a lot. These require a conditional/case statement with additional support for repeating prompts as requested by the user. They also support misrecognition, the else logic, and needs to support the modularization rules.
+
 ## Flow
 Control is by default handled at multiple levels:
 - requests for the top-level (global for app)
@@ -7,9 +16,6 @@ Control is by default handled at multiple levels:
 - requests that match the active leaf element that is being examined
 
 If a leaf element finished processing and it does not have any children then the conversation moves back up the tree (we are essentially doing a depth first traversal with the user picking branches).
-
-## Branching
-Voice scripts uniquely branch a lot. These require a conditional/case statement with additional support for repeating prompts as requested by the user. They also support misrecognition, the else logic, and needs to support the modularization rules.
 
 ## Frames
 Frames allow for the the implementation of a hierarchy in a voice conversation. They allow the user to say, go back.
