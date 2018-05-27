@@ -7,7 +7,7 @@ These are of a few types of Elements:
 * Output Elements: To communicate to the user, these primarily include `say` and `ask` and can potentially support displays and device-specific directives. Additional elements include `prompt` which behaves like `ask` but collects up to 3 other `prompts` to be presented to the user at a single time.
 * Input Elements: To define how a user could trigger an intent or potentially a software event based on some sensor data, these include `expecting`
 
-## Core Elements
+## Conversational Elements
 
 ### Decisions
 Most voice applications boil down to the system asking something, the user making a `decision`, saying something, and the logic following one of many `choices` or branches.
@@ -48,4 +48,14 @@ violet.addDialog({
 ```
 
 ## Components
-That listen to the user and based on configured logic respond to the user as needed.
+Components/Widgets are built on top of decisions to provide a higher level abstraction for common Voice Application needs.
+
+## Example
+See [[Creating a List Widget]]
+
+## Miscellaneous Elements
+
+```xml
+<scriptlet>
+</scriptlet>
+```
