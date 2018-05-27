@@ -30,7 +30,7 @@ A frame could also be used to guard an area of the application from un-intention
 
 Examples of frames:
 
-**Menus with a frame - ** Insurance Advisor does this. At the top of the app you get this question:
+**Menus with a frame** - Insurance Advisor does this. At the top of the app you get this question:
 
 - A: Would you like to take the assessment quiz, or get answers to common insurance questions
 - U: Take the quiz.
@@ -40,7 +40,7 @@ Examples of frames:
 
 The above is a frame, since the user returned to the earlier decision point when they finished the quiz flow.
 
-**Menu w/o a frame - ** Insurance Advisor does something like this when hearing answers to insurance questions:
+**Menu w/o a frame** - Insurance Advisor does something like this when hearing answers to insurance questions:
 
 - A: Would you like to take the assessment quiz, or get answers to common insurance questions?
 - U: Answer some questions
@@ -50,7 +50,7 @@ The above is a frame, since the user returned to the earlier decision point when
 
 Not all menus are worth returning to when lower-level conversations wrap up. These menus don't have frames
 
-**Frame w/o a menu - ** You could probably think of one for any interaction that asks a question. That could be yes/no, pick from a list, a menu,  etc.
+**Frame w/o a menu ** - You could probably think of one for any interaction that asks a question. That could be yes/no, pick from a list, a menu,  etc.
 
 Yes/No:
 
