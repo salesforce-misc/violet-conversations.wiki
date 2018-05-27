@@ -1,21 +1,23 @@
-Violet Conversations are created by connecting a set of elements. 
+Violet Conversations are created by connecting a set of elements in a Voice Script. Violet manages these elements, allows for defining them in a user-experience supportive manner, and also allows developers to configure them as needed.
 
-## Utterances, Intents, and Parameters/Slots
-In a conversation, a User can say one of many utterances (phrases) that map to a single intent (action). Utterances can include a parameter (slot) from the user.
+Violet builds on core conversation concepts below.
 
-## State Management
-Voice conversations consist of a set of user utterances/intents and responses back to the user. In order to support these events from the user and track where a user is in a voice script, Violet needs to track and manage the users' conversational state.
+## Phrases (Utterances), Intents, and Parameters (Slots)
+In a conversation, a user can say one of many Phrases that map to a single Intent (action). Phrases can include a parameter from the user.
+
+## States
+Voice conversations consist of a set of requests from the user and responses back to the user. In order to support these user events and track where a user is in a voice script, Violet needs to track and manage the users' conversational state.
 
 ## Branching
-Voice scripts uniquely branch a lot. These require a conditional/case statement with additional support for repeating prompts as requested by the user. They also support misrecognition, the else logic, and needs to support the modularization rules.
+Voice scripts are unique in that they need to support a lot of branching (to support the various user intents). These require support for nested case-like statements with additional support for repeating prompts as requested by the user, supporting misrecognitions, else logic, and modularization rules.
 
 ## Flow
-Control is by default handled at multiple levels:
-- requests for the top-level (global for app)
-- requests that match any active elements
-- requests that match the active leaf element that is being examined
+User requests need to be handled at multiple levels in the branching heirarchy:
+- for the top-level (global for app)
+- that match any elements tagged as *active*
+- that match the branches of the hierarchy from the most recent prompt
 
-If a leaf element finished processing and it does not have any children then the conversation moves back up the tree (we are essentially doing a depth first traversal with the user picking branches).
+If a leaf element finishes processing and it does not have any children then the conversation flow moves back up the tree (we are essentially doing a depth first traversal with the user picking branches).
 
 ## Frames
 Frames allow for the the implementation of a hierarchy in a voice conversation. They allow the user to say, go back.
