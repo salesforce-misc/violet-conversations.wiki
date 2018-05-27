@@ -1,10 +1,12 @@
+Voice conversations are supported by combining language elements for input/output with conversational elements and creating custom elements (components) as needed.
 
-The Violet Framework supports building conversations composed of the elements, defining custom elements if needed, and run-time conversational needs such as supporting permanent storage of user data, analytics data, and allowing conversations to run on one of many platforms (like Alexa and Google's Dialogflow).
 
-## Input/Output Elements
-These are of a few types of Elements:
+## Input & Output Elements
 
-* Output Elements: To communicate to the user, these primarily include `say` and `ask` and can potentially support displays and device-specific directives. Additional elements include `prompt` which behaves like `ask` but collects up to 3 other `prompts` to be presented to the user at a single time.
+* To communicate to the user voice scripts primarily include `say` and `ask` elements. An extension to `ask` is the `prompt` element which allows for up to 3 items to be presented to the user at a single time.
+
+Furthermore, for output, there is also a potential to also have elements to support displays and other device-specific directives.
+
 * Input Elements: To define how a user could trigger an intent or potentially a software event based on some sensor data, these include `expecting`
 
 ## Conversational Elements
