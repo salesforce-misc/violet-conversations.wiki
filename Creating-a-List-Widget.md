@@ -74,30 +74,30 @@ var listWidgetCoreScript = `
   <scriptlet id="respondWithMoreItems">
     <say vFor="${results}" vFilter="items(${start}, 10)">${getItemName}</say>
   </scriptlet>
-  <branch name="hearPastThree${id}">
+  <decision id="hearPastThree${id}">
     <prompt>Do you want to hear more ${humanNamePl}?</prompt>
-    <respondTo>
+    <choice>
       <expecting>Yes</expecting>
       <expecting>Hear more</expecting>
       <call resolve="self.hearMore"/>
-    </respondTo>
-    <respondTo>
+    </choice>
+    <choice>
       <expecting>No</expecting>
-      <branch name="${interactionBranchName}"/>
-    </respondTo>
-  </branch>
-  <branch name="hearPastTen${id}">
+      <decision id="${interactionBranchName}"/>
+    </choice>
+  </decision>
+  <decision id="hearPastTen${id}">
     <prompt>Do you want to hear more ${humanNamePl}?</prompt>
-    <respondTo>
+    <choice>
       <expecting>Yes</expecting>
       <expecting>Hear more</expecting>
       <call resolve="self.hearMore(10)"/>
-    </respondTo>
-    <respondTo>
+    </choice>
+    <choice>
       <expecting>No</expecting>
-      <branch name="${interactionBranchName}"/>
-    </respondTo>
-  </branch>
+      <decision id="${interactionBranchName}"/>
+    </choice>
+  </decision>
   <scriptlet id="err" params="ndx, listItemObj, self.humanName">
     <say>${humanName} ${ndx+1} is ${getItemNameObj(listItemObj)}.</say>
   </scriptlet>
