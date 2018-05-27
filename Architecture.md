@@ -21,7 +21,7 @@ using off-the-shelf tools if possible; releasing in an agile way; and providing 
 - State Manager ← includes the state machine management and ideally pushes the state down to the platform
 - Conversational Object Model (COM)
 - Conversational Script Language (CSL) ← XML Script
-- Output Manager ← Managing the difference between +say+, +ask+, and other commands that a user might want to use
+- Output Manager ← Managing the difference between `say`, `ask`, and other commands that a user might want to use
 - Input Manager ← ?Is this really needed?
 - CSL Parser
 - Embedded Literal Parser ← For any parsing needed by the literals in JS or in CSL
