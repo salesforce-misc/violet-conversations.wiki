@@ -19,7 +19,7 @@ violet.addDecision({
 
 
 ```xml
-<decision /*framed="true"*/>
+<decision /*id="main"*/ /*framed="true"*/>
 	<ask>...</ask>
 	<choice>
 		...
