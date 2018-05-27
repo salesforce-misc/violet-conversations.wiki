@@ -1,20 +1,22 @@
 # Design Ideas
 [[Vision]]
 
-[[Conversation Concepts]]
+[[Concepts]]
 
-* [Phrases, Intents & Params](Conversation-Concepts#phrases-utterances-intents-and-parameters-slots)
-* [States](Conversation-Concepts#states)
-* [Branching](Conversation-Concepts#branching)
-* [Flow](Conversation-Concepts#flow)
-* [Frames](Conversation-Concepts#frames)
+* [Phrases, Intents & Params](Concepts#phrases-utterances-intents-and-parameters-slots)
+* [States](Language-Concepts#states)
+* [Branching](Concepts#branching)
+* [Flow](Concepts#flow)
+* [Frames](Concepts#frames)
 
-[[Conversation Elements]]
+[[Language Elements]]
 
-* [Decisions](Conversation-Elements#decisions)
-* [Dialogs](Conversation-Elements#dialogs)
+* [Input/Output Elements](Language-Elements#inputoutput-elements)
+* [Conversational Elements](Language-Elements#conversational-elements)
+* [Components](Language-Elements#components)
+* [Misc Elements](Language-Elements#miscellaneous-elements)
 
-[[Conversation Widgets]]
+[[Standard Widgets]]
 
 [[Architecture]]
 
