@@ -20,7 +20,7 @@
 
 [[Advanced Topics]]
 * [Experience Level](Advanced-Topics#experience-level)
-* [Alternate User Responses](Advanced-Topics#alternate-user-responses)
+* [Alternate Responses](Advanced-Topics#alternate-responses)
 * [Goals](Advanced-Topics#goals)
 
 [[Architecture]]
