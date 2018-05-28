@@ -20,7 +20,8 @@ class ListWidget {
   }
 
   // call to kick off this widget
-  respondWithItems(response, results) {
+  respondWithItems(response) {
+    var results = response.get('listVar');
     response.sayFromScript('respondWithItems', results);
 
     if (results.length>3)
@@ -112,5 +113,23 @@ var listWidgetCoreScript = `
   </scriptlet>
 `;
 
-violet.addWidget('listWidget', listWidgetCoreScript, ListWidget);
+violet.addWidget({
+  name: 'listWidget', 
+  script: listWidgetCoreScript, 
+  class: ListWidget,
+  reqdParams: ['id', 'humanName', 'humanNamePl', 'listVar'],
+  childElements: {
+    interaction: interactionBranchName
+  },
+  init: respondWithItems
+});
+```
+
+Used as:
+```xml
+<listWidget id="case" humanName="case" humanNamePl="cases" listVar="caseList">
+  <interaction>
+    ...
+  </interaction>
+</listWidget>
 ```
