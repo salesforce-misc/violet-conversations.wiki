@@ -1,5 +1,7 @@
 Voice conversations are supported by combining language elements for input/output along with conversational elements. Custom elements (widgets) can also be created and used as needed.
 
+Each element can be given an `id` for accessing later to either extend the conversational model or to allow the flow to jump to the point.
+
 
 ## Input & Output Elements
 
@@ -42,7 +44,7 @@ Furthermore, for output, there is also a potential to also have elements to supp
 
 ## Conversational Elements
 
-Conversational elements enable controlling the flow of the conversation. Each element can be given an `id` for accessing later and be set as to be `framed` or not.
+Conversational elements enable controlling the flow of the conversation. Each element can be set as being `framed` or not (default is false).
 
 ### Decisions
 Most voice applications boil down to the system asking a question, the user making a `decision`, responding back, and the conversation flow going into one of many `choices` or branches.
@@ -153,7 +155,7 @@ Voice scripts start with a top level `app` element that is used to add responses
 </app>
 ```
 
-Voice scripts can also include allow the flow to jump to another point using the `runScript` element, as well as `scriptlet` elements that do not do anything unless explicitly triggered from another place.
+Voice scripts can also use `scriptlet` elements that do not do anything other than grouping other elements. These are often helpful to just group bunch of logic of simplify complexity.
 
 
 ## Widgets
