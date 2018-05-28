@@ -22,21 +22,21 @@ class ListWidget {
   // call to kick off this widget
   respondWithItems(response) {
     var results = response.get('listVar');
-    response.sayFromScript('respondWithItems', results);
+    response.runScript('respondWithItems', results); // same as response.get('respondWithItems').run(results);
 
     if (results.length>3)
-      response.addBranch(`hearPastThree${id}`);
-    response.addBranch(interactionBranchID());
+      response.runScript(`hearPastThree${id}`);
+    response.runScript(interactionBranchID());
   }
 
 
   // called by the Widget to lists the next 7 items till the 17th item.
   respondWithMoreItems(response, results, start=0) {
-    response.sayFromScript('respondWithMoreItems', results);
+    response.runScript('respondWithMoreItems', results);
 
     if (results.length>10 && start===0) // we dont speak past 17 cases
-      response.addBranch(`hearPastTen${id}`);
-    response.addBranch(interactionBranchID());
+      response.runScript(`hearPastTen${id}`);
+    response.runScript(interactionBranchID());
   }
 
   // call from an interaction branch to get the value of the outlet
@@ -45,13 +45,13 @@ class ListWidget {
       itemNo = parseInt(itemNo)-1;
     }
     if (itemNo === undefined || itemNo === null || itemNo<0 || itemNo>17)
-      return response.sayFromScript(errMgrInvalidItemNo);
+      return response.get('errMgrInvalidItemNo');
 
     var results = response.get(id);
     if (results === undefined || results === null || !Array.isArray(results))
-      return response.sayFromScript(errMgrNotFoundItems);
+      return response.get('errMgrNotFoundItems');
     if (results.length<itemNo)
-      return response.sayFromScript(errMgrNotFoundTgtItem);
+      return response.get('errMgrNotFoundTgtItem');
 
     return results[itemNo];
   }
