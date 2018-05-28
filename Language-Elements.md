@@ -79,7 +79,11 @@ And using the Conversation Language:
 ```
 
 ### Dialogs
-While most of a conversation can be defined by its branching nature, there are times when there are multiple inputs needed from a user for a particular task. In web apps, these are often done via forms. We use `dialog` to enable obtaining data for such a situation.
+While most of a conversation can be defined by its branching nature, there are times when there are multiple inputs needed from a user for a particular task. In web apps, these are often done via forms.
+
+We use `dialog` to enable obtaining data for such a situation. The biggest difference between a dialog and a form is that dialogs are constantly checking (via `resolveCheck`) if they have all the input parameters to `resolve`. Dialogs also define an `expecting` phrase, required parameters (via `redqParam`) which are the default for `resolveCheck` and optional parameters that can assist.
+
+An example of a dialog in JavaScript:
 
 ```javascript
 violet.addDialog({
@@ -108,7 +112,7 @@ violet.addDialog({
 });
 ```
 
-
+And using the Conversation Language:
 ```xml
 <dialog resolveCheck="reqdParams" /*resolveCheck="flightParameters"*/>
   <expecting>What time does the [[airline]] flight arrive {from [[city]]|}</expecting>
