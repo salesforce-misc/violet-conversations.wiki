@@ -79,16 +79,54 @@ And using the Conversation Language:
 ```
 
 ### Dialogs
-Voice applications often need to collect multiple inputs from a user. In web apps, these are often done via Forms. 
+While most of a conversation can be defined by its branching nature, there are times when there are multiple inputs needed from a user for a particular task. In web apps, these are often done via forms. We use `dialog` to enable obtaining data for such a situation.
+
 ```javascript
 violet.addDialog({
-    ...
-  })
+  expecting: "What time does the [[airline]] flight arrive {from [[city]]|}"
+  resolveCheck: violet.reqdParams
+  reqdParams: [{
+    param: "airline",
+    prompt: "What airlines are you looking for the arrival time?",
+    expecting: "[[airline]]"
+  },
+  {
+    param: "city",
+    prompt: "What city do you want the flight to be arriving from?",
+    expecting: "[[city]]"
+  },
+  {
+    param: "flightDay",
+    prompt: "Are you looking for flights today, tomorrow, or the day after?",
+    expecting: "[[flightDay]]"
+  }],
+  resolve: (response)=>{
+    flightArrivalTimeSvc.query(response.params, (arrivalTime)=>{
+      response.say(`Flight [[airline]] from [[city]] is expected to arrive [[flightDay]] at ${arrivalTime}`);
+    });
+  }
+});
 ```
 
 
 ```xml
-<dialog>
+<dialog resolveCheck="reqdParams" /*resolveCheck="flightParameters"*/>
+  <expecting>What time does the [[airline]] flight arrive {from [[city]]|}</expecting>
+  <reqdParam param="airline">
+    <prompt>What airlines are you looking for the arrival time?</prompt>
+    <expecting>[[airline]]</expecting>
+  </reqdParam>
+  <reqdParam param="city">
+    <prompt>What city do you want the flight to be arriving from?</prompt>
+    <expecting>[[city]]</expecting>
+  </reqdParam>
+  <reqdParam param="flightDay">
+    <prompt>Are you looking for flights today, tomorrow, or the day after?</prompt>
+    <expecting>[[flightDay]]</expecting>
+  </reqdParam>
+  <resolve call="flightArrivalTimeSvc.query" type="resultInCallback" resultName="arrivalTime">
+    <say>Flight [[airline]] from [[city]] is expected to arrive [[flightDay]] at [[arrivalTime]]</say>
+  </resolve>
 </dialog>
 ```
 
