@@ -16,7 +16,7 @@
 * [Widgets](Language-Elements#widgets)
 * [Misc Elements](Language-Elements#miscellaneous-elements)
 
-[[Standard Widgets]]
+[Standard Widgets (WIP)](Standard-Widgets)
 
 [[Architecture]]
 
