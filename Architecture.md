@@ -27,7 +27,7 @@ using off-the-shelf tools if possible; releasing in an agile way; and providing 
 - Embedded Literal Parser ← For any parsing needed by the literals in JS or in CSL
 
 ## Plugin Types
-- Components ← Similar to Angular's components, for example, to do faceted navigation.
+- Widgets ← Similar to Angular's components, for example, to do faceted navigation.
 - Stores ← To easily query a persistent data store (Postgres, DynamoDB etc)
 - Analytics
 
