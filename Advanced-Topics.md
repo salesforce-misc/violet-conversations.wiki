@@ -8,9 +8,15 @@ violet.get(id).addConstrainedChild(amountUsedGT, 5, 'shorter value');
 ```
 In the above example, `id` is the id of a `say` element, `amountUsedGT` is an app logic provided function that is called with the parameter 5 and if it returns true then the constrained `shorter value` is used instead of the default.
 
-## Alternate User Responses
+## Alternate Responses
+When designing a conversational flow it is often easiest to focus on the main items in the user and app responses. Once that is done, these values can be extended. For example:
 ```javascript
 violet.get(id).addSibling('Hey')
+```
+And:
+```javascript
+violet.get(id).changeElement('sayOne');
+violet.get(id).addChild('How are things');
 ```
 
 ## Goals
