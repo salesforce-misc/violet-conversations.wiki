@@ -16,7 +16,7 @@ A trivial voice script would be:
 
 The above script on being triggered would say: 'Hey. Good to meet you'.
 
-For input, scripts can add to the `expecting` element parameters that would be expected. To do this, they should ideally define the parameter type first. For example, the below script lets the user give their name and greets them accordingly: 
+For input, scripts can add to the `expecting` element parameters that would be expected. To do this, they should ideally define the parameter types first. For example, the below lets the user give their name and greets them accordingly: 
 ```javascript
 violet.addInputTypes({
   'name': 'firstName',
@@ -29,40 +29,52 @@ violet.addScript(`<app>
 </app>`);
 ```
 
-Supported parameter types include: `firstName`, ???
+Supported parameter types include: `firstName`, `lastName`, `number`, `date`, `time`, `phoneNumber`, and `phrase`
 
 
-For output, Beyond the `say` element, scripts can:
+For output, beyond the `say` element, scripts can:
 - Use the `sayOne` element to describe multiple optional output phrases for the framework to pick one randomly and provide for a variety of responses. 
 - Use the `ask` element to ask a question to the user, which the framework will present to the user at the end of all the `say` elements.
-- Use the `prompt` element to ask one of upto 3 questions to the user, which will be presented together to the user at the end.
+- Use the `prompt` element to ask one of up to 3 questions to the user, which will be presented together to the user at the end.
 
 Furthermore, for output, there is also a potential to also have elements to support displays and other device-specific directives.
 
 
 ## Conversational Elements
 
-### Decisions
-Most voice applications boil down to the system asking something, the user making a `decision`, saying something, and the logic following one of many `choices` or branches.
+Conversational elements enable controlling the flow of the conversation. Each element can be given an `id` for accessing later and be set as to be `framed` or not.
 
+### Decisions
+Most voice applications boil down to the system asking a question, the user making a `decision`, responding back, and the conversation flow going into one of many `choices` or branches.
+
+These can be written as - in JavaScript:
 ```javascript
 violet.addDecision({
-    ask: "..."
-    choices: []
-  })
+  ask: "..."
+  choices: [
+    {
+      expecting: "",
+      resolve: (response)=>{
+        response.say("...");
+      }
+    },
+    //...
+  ]
+});
 ```
 
-
+And using the Conversation Language:
 ```xml
-<decision /*id="main"*/ /*framed="true"*/>
-	<ask>...</ask>
-	<choice>
-		...
-	</choice>
-	<choice>
-		...
-	</choice>
-	...
+<decision>
+  <ask>...</ask>
+  <choice>
+    <expecting>...</expecting>
+    <say>...</say>
+  </choice>
+  <choice>
+    ...
+  </choice>
+  ...
 </decision>
 ```
 
