@@ -20,7 +20,7 @@
 
 [[Advanced Topics]]
 * [Experience Level](Advanced-Topics#experience-level)
-* [Copywriters](Advanced-Topics#copywriters)
+* [Alternate User Responses](Advanced-Topics#alternate-user-responses)
 * [Goals](Advanced-Topics#goals)
 
 [[Architecture]]
