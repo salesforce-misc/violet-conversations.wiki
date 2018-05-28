@@ -16,16 +16,20 @@
 * [Glue Elements](Language-Elements#glue-elements)
 * [Widgets](Language-Elements#widgets)
 
-[Standard Widgets (WIP)](Standard-Widgets)
+[[Key API]]
+
+[[Advanced Topics]]
+* [Experience Level](Advanced-Topics#experience-level)
+* [Goals](Advanced-Topics#goals)
+* [Goals](Advanced-Topics#goals)
 
 [[Architecture]]
 
-* [Goals](Architecture#goals)
-* [Design Thoughts](Architecture#design-thoughts)
+* [Design Goals](Architecture#design-goals)
 * [Components](Architecture#components)
-* [Design Patterns](Architecture#design-patterns-to-support)
+
+[Standard Widgets (WIP)](Standard-Widgets)
 
 [[Rough Concepts]]
 
-* [App Design](Rough-Concepts#app-design)
 * [Modularization](Rough-Concepts#modularization)
