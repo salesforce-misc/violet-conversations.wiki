@@ -13,7 +13,7 @@
 
 * [Input/Output Elements](Language-Elements#inputoutput-elements)
 * [Conversational Elements](Language-Elements#conversational-elements)
-* [Misc Elements](Language-Elements#miscellaneous-elements)
+* [Glue Elements](Language-Elements#glue-elements)
 * [Widgets](Language-Elements#widgets)
 
 [Standard Widgets (WIP)](Standard-Widgets)
