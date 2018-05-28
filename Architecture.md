@@ -32,10 +32,6 @@ using off-the-shelf tools if possible; releasing in an agile way; and providing 
 - Analytics
 
 ## Design Patterns to Support
-### Varied Output
-In order to make the system not sound mechanical, multiple equivalent outputs should be supported. For example: Great, Awesome, Got it.
-
-*Easy with JS (return an array instead of a string). Need to figure an answer for *ml or other representations*
 
 ### User Level
 Voice scripts will likely need to provide more information to a user using a system for the first time as opposed to the nth time. While this can be done via app logic, given how commonly this happens in voice (due to its temporal nature), this likely needs to be supported by the framework.
