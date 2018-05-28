@@ -1,20 +1,17 @@
 While humans demand sophisticated conversations, building support for it can have challenges. In particular, if the underlying platforms/voice-recognition-systems cannot take advantage of application state and therefore have recognition errors. An ideal solution would need intent recognition probabilities either being exposed OR need to be able to provide application context to the voice recognition system. Violet is implemented to enable the latter to happen.
 
-## Goals
-- We want to use *good software engineering principles*. We see this as making it easy for experienced developers who are new to Voice; building a highly modular framework; leveraging software engineering practices recognizable from other domains; using off-the-shelf tools if possible; releasing in an agile way; and providing users with an upgrade path.
-- We don't want to just support the lowest common denominator. For example, if Amazon's Devices and API has Display's and Google does not have displays, we want to support Displays and allow applications to gracefully downgrade the experiences as appropriate. This means Platform API support will likely need to be provided through plugins.
-- We need to support run-time conversational needs such as permanent storage of user data, analytics data, and allowing conversations to run on one of many platforms (like Alexa and Google's Dialogflow).
-- We don’t want a user to author anything in a format that is hard to understand
+## Design Goals
+1. We want to use *good software engineering principles*. We see this as making it easy for experienced developers who are new to Voice; building a highly modular framework; leveraging software engineering practices recognizable from other domains; using off-the-shelf tools if possible; releasing in an agile way; and providing users with an upgrade path.
+2. We don't want to just support the lowest common denominator. For example, if Amazon's Devices and API has Display's and Google does not have displays, we want to support Displays and allow applications to gracefully downgrade the experiences as appropriate. This means Platform API support will likely need to be provided through plugins.
+3. We need to support run-time conversational needs such as permanent storage of user data, analytics data, and allowing conversations to run on one of many platforms (like Alexa and Google's Dialogflow).
+4. We don’t want a user to author anything in a format that is hard to understand
+5. It will be good for people to understand what is happening behind the covers. So violet-core should not be very heavy/thick. It will be good for it to just be express plus a little more.
+6. A CLI is nice but (a) it should not be required, and (b) it is often a crutch to deal with designs that are hard to understand.
+7. Putting the debugging tools inside the core client add perhaps more weight to it than might be appreciated by others.
+8. It will be nice to have single scripts for users to get started by themselves but to also have app folder structures for full-fledged projects.
 
 
-## Design Thoughts
-1. It will be good for people to understand what is happening behind the covers. So violet-core should not be very heavy/thick. It will be good for it to just be express plus a little more.
-2. A CLI is nice but it also obfuscates and should ideally not be needed
-3. Putting the debugging tools inside the core client add perhaps more weight to it than might be appreciated by others.
-4. It will be nice to have single scripts for users to get started by themselves but to also have app folder structures for full-fledged projects.
-
-
-## Components
+## Subsystems
 - Platforms ← Alexa, Google, etc
 - Component Handler ← implements the components using the state manager
 - State Manager ← includes the state machine management and ideally pushes the state down to the platform
@@ -25,14 +22,7 @@ While humans demand sophisticated conversations, building support for it can hav
 - CSL Parser
 - Embedded Literal Parser ← For any parsing needed by the literals in JS or in CSL
 
-## Plugin Types
+### Plugin Types
 - Widgets ← Similar to Angular's components, for example, to do faceted navigation.
 - Stores ← To easily query a persistent data store (Postgres, DynamoDB etc)
 - Analytics
-
-## Design Patterns to Support
-
-### User Level
-Voice scripts will likely need to provide more information to a user using a system for the first time as opposed to the nth time. While this can be done via app logic, given how commonly this happens in voice (due to its temporal nature), this likely needs to be supported by the framework.
-
-*Just like expecting’s can be enhanced for Copywriters, we can provide a special type of PluggableOutputManager which will support logic and will hook into the right say’s.*
