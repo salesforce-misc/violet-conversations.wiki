@@ -1,0 +1,1 @@
+Developers will mostly want to call methods on one of two classes: `violet` to access the conversation engine and make script modifications and `response` at run-time when a user request comes in.
