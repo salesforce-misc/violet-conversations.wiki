@@ -26,7 +26,7 @@
 [[Architecture]]
 
 * [Design Goals](Architecture#design-goals)
-* [Components](Architecture#components)
+* [Subsystems](Architecture#subsystems)
 
 [Standard Widgets (WIP)](Standard-Widgets)
 
