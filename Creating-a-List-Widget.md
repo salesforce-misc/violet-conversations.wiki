@@ -2,7 +2,7 @@
 var violet = require('violet');
 
 
-// constructed (done at load-time) and then launched by calling respondWithItems (done at run-time)
+// constructed (at load-time) and then launched by calling init method: respondWithItems (at run-time)
 class ListWidget {
 
   constructor(id, humanName, humanNamePl) {
@@ -68,14 +68,14 @@ var listWidgetCoreScript = `
   <scriptlet id="getItemName" params="ndx, listItemObj, widget.humanName">
     <say>${humanName} ${ndx+1} is ${getItemNameObj(listItemObj)}.</say>
   </scriptlet>
-  <scriptlet id="respondWithItems">
+  <scriptlet id="respondWithItems" params="results, humanNamePl">
     <say>I found ${results.length} ${humanNamePl}.</say>
-    <say vFor="${results}" vFilter="firstThree">${getItemName}</say>
+    <say vFor="${results}" vFilter="firstThree">${self.getItemName}</say>
   </scriptlet>
-  <scriptlet id="respondWithMoreItems">
-    <say vFor="${results}" vFilter="items(${start}, 10)">${getItemName}</say>
+  <scriptlet id="respondWithMoreItems" params="results">
+    <say vFor="${results}" vFilter="items(${start}, 10)">${self.getItemName}</say>
   </scriptlet>
-  <decision id="hearPastThree${id}">
+  <decision id="hearPastThree${id}" params="humanNamePl, interactionBranchID">
     <prompt>Do you want to hear more ${humanNamePl}?</prompt>
     <choice>
       <expecting>Yes</expecting>
@@ -87,7 +87,7 @@ var listWidgetCoreScript = `
       <decision id="${interactionBranchID}"/>
     </choice>
   </decision>
-  <decision id="hearPastTen${id}">
+  <decision id="hearPastTen${id}" params="humanNamePl">
     <prompt>Do you want to hear more ${humanNamePl}?</prompt>
     <choice>
       <expecting>Yes</expecting>
