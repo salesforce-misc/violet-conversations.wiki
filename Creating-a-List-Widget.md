@@ -10,7 +10,7 @@ class ListWidget {
   }
 
   // use this in the parent script to define a branch so that the list items can be interacted with
-  interactionBranchName() {
+  interactionBranchID() {
     return `interactWith${id}`;
   }
 
@@ -26,7 +26,7 @@ class ListWidget {
 
     if (results.length>3)
       response.addBranch(`hearPastThree${id}`);
-    response.addBranch(interactionBranchName());
+    response.addBranch(interactionBranchID());
   }
 
 
@@ -36,7 +36,7 @@ class ListWidget {
 
     if (results.length>10 && start===0) // we dont speak past 17 cases
       response.addBranch(`hearPastTen${id}`);
-    response.addBranch(interactionBranchName());
+    response.addBranch(interactionBranchID());
   }
 
   // call from an interaction branch to get the value of the outlet
@@ -84,7 +84,7 @@ var listWidgetCoreScript = `
     </choice>
     <choice>
       <expecting>No</expecting>
-      <decision id="${interactionBranchName}"/>
+      <decision id="${interactionBranchID}"/>
     </choice>
   </decision>
   <decision id="hearPastTen${id}">
@@ -96,7 +96,7 @@ var listWidgetCoreScript = `
     </choice>
     <choice>
       <expecting>No</expecting>
-      <decision id="${interactionBranchName}"/>
+      <decision id="${interactionBranchID}"/>
     </choice>
   </decision>
   <scriptlet id="err" params="ndx, listItemObj, self.humanName">
@@ -118,8 +118,8 @@ violet.addWidget({
   script: listWidgetCoreScript, 
   class: ListWidget,
   reqdParams: ['id', 'humanName', 'humanNamePl', 'listVar'],
-  childElements: {
-    interaction: interactionBranchName
+  childrenBranches: {
+    interaction: interactionBranchID
   },
   init: respondWithItems
 });
