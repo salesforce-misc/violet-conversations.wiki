@@ -134,14 +134,30 @@ And using the Conversation Language:
 </dialog>
 ```
 
+## Glue Elements
+
+Voice scripts start with a top level `app` element that is used to add responses when `launch`ed, phrases to `close` a session with, as well as to add top-level branches.
+
+```xml
+<app>
+  <launch>
+    <sayOne>
+      <say>Greeting<<say>
+      <say>How can I help?<<say>
+    </sayOne>
+  </launch>
+  <close>
+    <expecting>Thanks</expecting>
+  </close>
+  ...
+</app>
+```
+
+Voice scripts can also include allow the flow to jump to another point using the `runScript` element, as well as `scriptlet` elements that do not do anything unless explicitly triggered from another place.
+
+
 ## Widgets
-Widgets are built on top of decisions to provide a higher level abstraction for common Voice Application needs.
+Widgets provide a higher level abstraction for common Voice Application needs. They are essentially built on top of other elements and are backed both by a voice script as well as code.
 
 See an example for [[Creating a List Widget]]
 
-## Miscellaneous Elements
-
-```xml
-<scriptlet>
-</scriptlet>
-```
