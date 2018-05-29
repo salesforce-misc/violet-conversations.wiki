@@ -21,7 +21,7 @@
 [[Advanced Topics]]
 * [Experience Level](Advanced-Topics#experience-level)
 * [Alternate Responses](Advanced-Topics#alternate-responses)
-* [Goals](Advanced-Topics#goals)
+* [Design Considerations](Advanced-Topics#design-considerations)
 
 [[Architecture]]
 
