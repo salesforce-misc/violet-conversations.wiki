@@ -21,11 +21,11 @@
 [[Advanced Topics]]
 * [Experience Level](Advanced-Topics#experience-level)
 * [Alternate Responses](Advanced-Topics#alternate-responses)
-* [Design Considerations](Advanced-Topics#design-considerations)
+* [Goals](Advanced-Topics#goals)
 
 [[Architecture]]
 
-* [Design Goals](Architecture#design-goals)
+* [Design Considerations](Architecture#design-considerations)
 * [Subsystems](Architecture#subsystems)
 
 [Standard Widgets (WIP)](Standard-Widgets)
