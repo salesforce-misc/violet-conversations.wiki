@@ -20,4 +20,8 @@ violet.get(id).addChild('<say>How are things</say>');
 ```
 
 ## Goals
-A Goal is a mid-level concept used to implement Conversational Elements.
+A Goal is a lower-level concept used to implement Conversational Elements. It packages up common conversational components together while managing states automatically. Triggering a goal prompts users if necessary and waits for a response back from the user. Goals are implemented by adding to the prompt queue and setting the next state so that the goal to handle user responses.
+
+All conversational elements are built on goals to manage states and prompts with Decisions focus on the branching use-case and Dialogs focusing on the multi-parameter input use case.
+
+Only widget designers should need to understand how goals work.
