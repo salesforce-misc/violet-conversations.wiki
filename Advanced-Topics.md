@@ -16,7 +16,7 @@ violet.get(id).addSibling('Hey')
 And:
 ```javascript
 violet.get(id).changeElement('sayOne');
-violet.get(id).addChild('How are things');
+violet.get(id).addChild('<say>How are things</say>');
 ```
 
 ## Goals
