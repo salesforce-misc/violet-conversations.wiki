@@ -11,7 +11,7 @@ In the above example, `id` is the id of a `say` element, `amountUsedGT` is an ap
 ## Alternate Responses
 When designing a conversational flow it is often easiest to focus on the main items in the user and app responses. Once that is done, these values can be extended. For example:
 ```javascript
-violet.get(id).addSibling('Hey')
+violet.get(id).addSibling('<expecting>Hey<expecting>')
 ```
 And:
 ```javascript
