@@ -4,7 +4,7 @@ The temporal nature of voice means that voice scripts need to be careful as to h
 
 Support for experience level is provided by voice scripts providing a default amount of information in the script and providing constraints for alternate values, such as:
 ```javascript
-violet.get(id).addConstrainedChild(amountUsedGT, 5, 'shorter value');
+violet.get(id).addConstrainedValue(amountUsedGT, 5, 'shorter value');
 ```
 In the above example, `id` is the id of a `say` element, `amountUsedGT` is an app logic provided function that is called with the parameter 5 and if it returns true then the constrained `shorter value` is used instead of the default.
 
