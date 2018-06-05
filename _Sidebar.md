@@ -4,7 +4,7 @@
 [[Concepts]]
 
 * [Phrases, Intents & Params](Concepts#phrases-utterances-intents-and-parameters-slots)
-* [States](Language-Concepts#states)
+* [States](Concepts#states)
 * [Branching](Concepts#branching)
 * [Flow](Concepts#flow)
 * [Frames](Concepts#frames)
