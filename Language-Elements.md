@@ -9,11 +9,11 @@ Voice scripts can communicate to users primarily through the `say` element and c
 
 A trivial voice script would be:
 ```xml
-<app>
+<app><choice id="launch">
   <expecting>Hello</expecting>
   <say>Hey</say>
   <say>Good to meet you</say>
-</app>
+</choice></app>
 ```
 
 The above script on being triggered would say: 'Hey. Good to meet you'.
@@ -91,22 +91,26 @@ An example of a dialog in JavaScript:
 violet.addDialog({
   expecting: "What time does the [[airline]] flight arrive {from [[city]]|}"
   resolveCheck: violet.reqdParams
-  reqdParams: [{
+  items: [{
     param: "airline",
+    required: true,
     prompt: "What airlines are you looking for the arrival time?",
     expecting: "[[airline]]"
   },
   {
     param: "city",
+    required: true,
     prompt: "What city do you want the flight to be arriving from?",
     expecting: "[[city]]"
   },
   {
     param: "flightDay",
+    required: true,
     prompt: "Are you looking for flights today, tomorrow, or the day after?",
     expecting: "[[flightDay]]"
   }],
   resolve: (response)=>{
+    if (!response.dialog.hasReqdParams()) return;
     flightArrivalTimeSvc.query(response.params, (arrivalTime)=>{
       response.say(`Flight [[airline]] from [[city]] is expected to arrive [[flightDay]] at ${arrivalTime}`);
     });
@@ -118,23 +122,27 @@ And using the Conversation Language:
 ```xml
 <dialog resolveCheck="reqdParams" /*resolveCheck="flightParameters"*/>
   <expecting>What time does the [[airline]] flight arrive {from [[city]]|}</expecting>
-  <reqdParam param="airline">
+  <item param="airline" required>
     <prompt>What airlines are you looking for the arrival time?</prompt>
     <expecting>[[airline]]</expecting>
-  </reqdParam>
-  <reqdParam param="city">
+  </item>
+  <item param="city" required>
     <prompt>What city do you want the flight to be arriving from?</prompt>
     <expecting>[[city]]</expecting>
-  </reqdParam>
-  <reqdParam param="flightDay">
+  </item>
+  <item param="flightDay" required>
     <prompt>Are you looking for flights today, tomorrow, or the day after?</prompt>
     <expecting>[[flightDay]]</expecting>
-  </reqdParam>
-  <resolve call="flightArrivalTimeSvc.query" type="resultInCallback" resultName="arrivalTime">
-    <say>Flight [[airline]] from [[city]] is expected to arrive [[flightDay]] at [[arrivalTime]]</say>
-  </resolve>
+  </item>
+  <isTrue value="[[response.dialog.hasReqdParams()]]">
+    <resolve value="flightArrivalTimeSvc.query(response, 'arrivalTime')">
+      <say>Flight [[airline]] from [[city]] is expected to arrive [[flightDay]] at [[arrivalTime]]</say>
+    </resolve>    
+  </isTrue>
 </dialog>
 ```
+
+Dialogs can be used anywhere a `choice` is expected.
 
 ## Glue Elements
 
@@ -142,15 +150,15 @@ Voice scripts start with a top level `app` element that is used to add responses
 
 ```xml
 <app>
-  <launch>
+  <choice id="launch">
     <sayOne>
       <say>Greeting<<say>
       <say>How can I help?<<say>
     </sayOne>
-  </launch>
-  <close>
+  </choice>
+  <choice id="close">
     <expecting>Thanks</expecting>
-  </close>
+  </choice>
   ...
 </app>
 ```
