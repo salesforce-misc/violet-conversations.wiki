@@ -120,7 +120,7 @@ violet.addDialog({
 
 And using the Conversation Language:
 ```xml
-<dialog resolveCheck="reqdParams" /*resolveCheck="flightParameters"*/>
+<dialog>
   <expecting>What time does the [[airline]] flight arrive {from [[city]]|}</expecting>
   <item param="airline" required>
     <prompt>What airlines are you looking for the arrival time?</prompt>
