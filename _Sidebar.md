@@ -11,7 +11,8 @@
 [[Language Elements]]
 * [Input/Output Elements](Language-Elements#inputoutput-elements)
 * [Conversational Elements](Language-Elements#conversational-elements)
-* [Glue Elements](Language-Elements#glue-elements)
+* [Changing Flow](Language-Elements#changing-flow)
+* [Application Logic](Language-Elements#application-logic)
 * [An Example](Language-Elements#an-example)
 
 [[Key API]]
