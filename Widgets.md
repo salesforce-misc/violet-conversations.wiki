@@ -1,10 +1,12 @@
+This section is a work in progress. Would love your ideas.
+
+
 Widgets provide a higher level abstraction for common Voice Application needs. They are essentially built on top of other elements and are backed both by a voice script as well as code.
 
 See an example for [[Creating a List Widget]]
 
 ## Standard Widgets
 
-This section is a work in progress. Would love your ideas.
 
 ### Menus
 
