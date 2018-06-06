@@ -92,22 +92,22 @@ violet.addDialog({
   expecting: "What time does the [[airline]] flight arrive {from [[city]]|}"
   resolveCheck: violet.reqdParams
   items: [{
-    param: "airline",
+    name: "airline",
     required: true,
     prompt: "What airlines are you looking for the arrival time?",
-    expecting: "[[airline]]"
+    expecting: "{Coming on|} [[airline]]"
   },
   {
-    param: "city",
+    name: "city",
     required: true,
     prompt: "What city do you want the flight to be arriving from?",
-    expecting: "[[city]]"
+    expecting: "{From|} [[city]]"
   },
   {
-    param: "flightDay",
+    name: "flightDay",
     required: true,
     prompt: "Are you looking for flights today, tomorrow, or the day after?",
-    expecting: "[[flightDay]]"
+    expecting: "{Looking for|} [[flightDay]]"
   }],
   resolve: (response)=>{
     if (!response.dialog.hasReqdParams()) return;
@@ -122,17 +122,17 @@ And using the Conversation Language:
 ```xml
 <dialog>
   <expecting>What time does the [[airline]] flight arrive {from [[city]]|}</expecting>
-  <item param="airline" required>
+  <item name="airline" required>
     <prompt>What airlines are you looking for the arrival time?</prompt>
-    <expecting>[[airline]]</expecting>
+    <expecting>{Coming on|} [[airline]]</expecting>
   </item>
-  <item param="city" required>
+  <item name="city" required>
     <prompt>What city do you want the flight to be arriving from?</prompt>
-    <expecting>[[city]]</expecting>
+    <expecting>{From|} [[city]]</expecting>
   </item>
-  <item param="flightDay" required>
+  <item name="flightDay" required>
     <prompt>Are you looking for flights today, tomorrow, or the day after?</prompt>
-    <expecting>[[flightDay]]</expecting>
+    <expecting>{Looking for|} [[flightDay]]</expecting>
   </item>
   <if value="[[response.dialog.hasReqdParams()]]">
     <resolve value="[[flightArrivalTimeSvc.query(response, 'arrivalTime')]]">
