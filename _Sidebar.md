@@ -16,6 +16,9 @@
 * [An Example](Language-Elements#an-example)
 
 [[Key API]]
+* [Conversation Engine (Violet)](Key-API#violet)
+* [Response](Key-API#response)
+* [Conversational Elements](Key-API#element)
 
 [[Advanced Topics]]
 * [Experience Level](Advanced-Topics#experience-level)
