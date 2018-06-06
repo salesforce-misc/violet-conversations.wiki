@@ -1,4 +1,4 @@
-Voice conversations are supported by combining language elements for input/output along with conversational elements. Custom elements (widgets) can also be created and used as needed.
+Voice conversations are supported by combining language elements for receiving user input, along with elements for output as well as conversational elements (which track user state). Custom elements (widgets) can also be created and used as needed.
 
 Each element can be given an `id` for accessing later to either extend the conversational model or to allow the flow to jump to the point.
 
@@ -134,40 +134,178 @@ And using the Conversation Language:
     <prompt>Are you looking for flights today, tomorrow, or the day after?</prompt>
     <expecting>[[flightDay]]</expecting>
   </item>
-  <isTrue value="[[response.dialog.hasReqdParams()]]">
-    <resolve value="flightArrivalTimeSvc.query(response, 'arrivalTime')">
+  <if value="[[response.dialog.hasReqdParams()]]">
+    <resolve value="[[flightArrivalTimeSvc.query(response, 'arrivalTime')]]">
       <say>Flight [[airline]] from [[city]] is expected to arrive [[flightDay]] at [[arrivalTime]]</say>
     </resolve>    
-  </isTrue>
+  </if>
 </dialog>
 ```
 
 Dialogs can be used anywhere a `choice` is expected.
 
-## Glue Elements
+## Changing Flow
 
-Voice scripts start with a top level `app` element that is used to add responses when `launch`ed, phrases to `close` a session with, as well as to add top-level branches.
+Voice scripts can have the conversational flow `jump` to any other element by adding the target location:
+```xml
+  <jump target="#id"/>
+```
 
+Additionally, a `scriptlet` element does not do anything other than grouping other elements. This element is often used to group a bunch of items that can be jumped to from another location.
+
+## Application Logic
+
+Voice scripts start with a top level `app` element that is used to wait for inputs and provide responses when a script is launched. This element consists of a set of `choice` elements representing a top-level menu. Using an id at the top-level as `launch` is used to respond to the user when the script is launched, and a top-level id of `close` is used to tell the app what phrases should be used to end a conversation session.
+
+For example, a conversational script looks like the below:
 ```xml
 <app>
   <choice id="launch">
     <sayOne>
-      <say>Greeting<<say>
+      <say>Greeting<say>
       <say>How can I help?<<say>
     </sayOne>
   </choice>
   <choice id="close">
     <expecting>Thanks</expecting>
   </choice>
+  <choice>
+    <expecting>Whats next on my list</expecting>
+    <say>You need to call Jack</say>
+  </choice>
   ...
 </app>
 ```
 
-Voice scripts can also use `scriptlet` elements that do not do anything other than grouping other elements. These are often helpful to just group bunch of logic of simplify complexity.
+By default, apps respond on being launched with one of the following:
+* Yes. How can I help?
+* Hey. Need me?
+* Yup. I am here.
+
+Additionally, the following are used to close conversation sessions by default:
+* I am good
+* No I am good
+* Thanks
+* Thank you
+
+Voice scripts access session variables or services provided by the app by providing expressions in the form `[[expr]]`. When needing to process a method call before executing on other elements, the `resolve` element can be used, for example:
+
+```xml
+<resolve value="[[svc.methCall()]]">
+  <!-- elements that are run after the promise in methCall above returns -->
+</resolve>
+```
+
+Scripts can call a method to see if it returns a `true` value or not using the `if` tag:
+```xml
+<if value="[[svc.exists()]]">
+  <!-- ... -->
+</if>
+```
+
+Finally, scripts can check for multiple values using a `check`-`case`-`default` set of elements:
+```xml
+<check value="[[svc.exists()]]">
+  <case value="...">
+    <!-- ... -->
+  </case>
+  <default>
+    <!-- ... -->
+  </default>
+</check>
+```
 
 
-## Widgets
-Widgets provide a higher level abstraction for common Voice Application needs. They are essentially built on top of other elements and are backed both by a voice script as well as code.
+## An Example
 
-See an example for [[Creating a List Widget]]
+Consider the below code that creates a simple voice-based calculator.
 
+We first load violet, declare input variables and their types, define the service, and then load the conversational script.
+
+```javascript
+ var violet = require('./lib/violet').script();
+
+violet.addInputTypes({
+  "NumOne": "NUMBER",
+  "NumTwo": "NUMBER",
+});
+
+var app = {
+  add: (a, b)=>{return parseInt(a)+parseInt(b); },
+  subtract: (a, b)=>{return parseInt(a)-parseInt(b); },
+  multiply: (a, b)=>{return parseInt(a)*parseInt(b); },
+  divide: (a, b)=>{return parseInt(a)/parseInt(b); }
+}
+violet.addFlowScript('script.cfl', {app});
+```
+
+The conversational script becomes:
+```xml
+<app>
+  <choice>
+    <expecting>What can you do</expecting>
+    <say>I can add, subtract, multiply, or divide two numbers</say>
+  </choice>
+  <choice id="add">
+    <expecting>I want to add</expecting>
+    <say>Sure</say>
+    <decision>
+      <prompt>What two numbers would you like me to add</prompt>
+      <prompt>What would you like me to add</prompt>
+      <choice>
+        <expecting>[[NumOne]] and [[NumTwo]]</expecting>
+        <say>The sum of [[NumOne]] and [[NumTwo]] is [[app.add(NumOne, NumTwo)]]</say>
+      </choice>
+      <choice>
+        <expecting>Cancel</expecting>
+        <say>Canceling Addition</say>
+      </choice>
+    </decision>
+  </choice>
+  <choice>
+    <expecting>I want to subtract</expecting>
+    <say>Sure</say>
+    <decision>
+      <prompt>What two numbers would you like me to subtract</prompt>
+      <choice>
+        <expecting>[[NumOne]] and [[NumTwo]]</expecting>
+        <say>Subtracting [[NumTwo]] from [[NumOne]] gives [[app.subtract(NumOne, NumTwo)]]</say>
+      </choice>
+      <choice>
+        <expecting>Cancel</expecting>
+        <say>Canceling Subtraction</say>
+      </choice>
+    </decision>
+  </choice>
+  <choice>
+    <expecting>I want to multiply</expecting>
+    <say>Sure</say>
+    <decision>
+      <prompt>What two numbers would you like me to multiply</prompt>
+      <choice>
+        <expecting>[[NumOne]] and [[NumTwo]]</expecting>
+        <say>Multiplying [[NumOne]] and [[NumTwo]] gives [[app.multiply(NumOne, NumTwo)]]</say>
+      </choice>
+      <choice>
+        <expecting>Cancel</expecting>
+        <say>Canceling Multiplication</say>
+      </choice>
+    </decision>
+  </choice>
+  <choice>
+    <expecting>I want to divide</expecting>
+    <say>Sure</say>
+    <decision>
+      <prompt>What two numbers would you like me to divide</prompt>
+      <choice>
+        <expecting>[[NumOne]] and [[NumTwo]]</expecting>
+        <say>Dividing [[NumOne]] by [[NumTwo]] gives [[app.divide(NumOne, NumTwo)]]</say>
+      </choice>
+      <choice>
+        <expecting>Cancel</expecting>
+        <say>Canceling Division</say>
+      </choice>
+    </decision>
+  </choice>
+</app>
+```
