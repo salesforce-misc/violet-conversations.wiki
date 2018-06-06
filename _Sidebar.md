@@ -2,7 +2,6 @@
 [[Vision]]
 
 [[Concepts]]
-
 * [Phrases, Intents & Params](Concepts#phrases-utterances-intents-and-parameters-slots)
 * [States](Concepts#states)
 * [Branching](Concepts#branching)
@@ -10,7 +9,6 @@
 * [Frames](Concepts#frames)
 
 [[Language Elements]]
-
 * [Input/Output Elements](Language-Elements#inputoutput-elements)
 * [Conversational Elements](Language-Elements#conversational-elements)
 * [Glue Elements](Language-Elements#glue-elements)
@@ -28,7 +26,8 @@
 * [Design Considerations](Architecture#design-considerations)
 * [Subsystems](Architecture#subsystems)
 
-[Standard Widgets (WIP)](Standard-Widgets)
+[[Widgets]]
+* [Standard Widgets](Widgets#standard-widgets)
 
 [[Rough Concepts]]
 
