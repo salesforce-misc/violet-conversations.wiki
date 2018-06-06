@@ -242,11 +242,11 @@ violet.addFlowScript('script.cfl', {app});
 The conversational script becomes:
 ```xml
 <app>
-  <choice>
+  <choice id="launch">
     <expecting>What can you do</expecting>
     <say>I can add, subtract, multiply, or divide two numbers</say>
   </choice>
-  <choice id="add">
+  <choice>
     <expecting>I want to add</expecting>
     <say>Sure</say>
     <decision>
