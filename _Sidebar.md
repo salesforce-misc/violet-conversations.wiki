@@ -30,7 +30,7 @@
 * [Design Considerations](Architecture#design-considerations)
 * [Subsystems](Architecture#subsystems)
 
-[[Widgets]]
+[Widgets (WIP)](Widgets)
 * [Standard Widgets](Widgets#standard-widgets)
 
 [[Rough Concepts]]
