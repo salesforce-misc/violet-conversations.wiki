@@ -1,5 +1,8 @@
 # Conversational Design
-[[Vision]]
+[[Goals]]
+* [Vision](Goals#vision)
+* [Experience Design Patterns](Goals#experience-design-patterns)
+* [Framework Design](Goals#framework-design)
 
 [[Concepts]]
 * [Phrases, Intents & Params](Concepts#phrases-utterances-intents-and-parameters-slots)
