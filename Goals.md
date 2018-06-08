@@ -5,10 +5,12 @@ There is a need to enable building great experiences. This can be seen as two-fo
 
 Building a Voice App, even more so than building a Web or Mobile App, needs implementation work to be done in different independent modes: the Voice Experience (VX) - focusing on the UX and Conversational flow; Copywriting - focusing on potential user requests; and Developers adding in the business logic.
 
-Common Voice Experience Design Patterns include:
-- Shared app and user driven initiative
-- Constant decisions to be made by both the user and the app
-- Need for getting multiple pieces of information from a user to meet a need
+Common Voice Experience Design Patterns include supporting the need for...
+- joint app+user driven initiative
+- supporting constant decisions to be made by the user (and the app)
+- getting multiple pieces of information from a user to meet a need
+- variety of ways that a user and the app can communicate the same idea
+- supporting different experience levels of users with an app
 
 ## Framework Design
 
