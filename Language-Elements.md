@@ -223,7 +223,7 @@ Consider the below code that creates a simple voice-based calculator.
 We first load violet, declare input variables and their types, define the service, and then load the conversational script.
 
 ```javascript
- var violet = require('./lib/violet').script();
+var violet = require('violet').script();
 
 violet.addInputTypes({
   "NumOne": "NUMBER",
