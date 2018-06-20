@@ -16,7 +16,7 @@ A trivial voice script would be:
 </choice></app>
 ```
 
-The above script on being triggered would say: 'Hey. Good to meet you'.
+The above script, on being triggered, would say: 'Hey. Good to meet you'.
 
 For input, scripts can add to the `expecting` element parameters that would be expected. To do this, they should ideally define the parameter types first. For example, the below lets the user give their name and greets them accordingly: 
 ```javascript
@@ -162,7 +162,7 @@ For example, a conversational script looks like the below:
 <app>
   <choice id="launch">
     <sayOne>
-      <say>Greeting<say>
+      <say>Greetings<say>
       <say>How can I help?<<say>
     </sayOne>
   </choice>
