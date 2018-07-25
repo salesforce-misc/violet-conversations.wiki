@@ -52,12 +52,12 @@ Most voice applications boil down to the system asking a question, the user maki
 These can be written as - in JavaScript:
 ```javascript
 violet.addDecision({
-  ask: "..."
+  prompt: "What two numbers would you like me to add"
   choices: [
     {
-      expecting: "",
+      expecting: "[[NumOne]] and [[NumTwo]]",
       resolve: (response)=>{
-        response.say("...");
+        response.say(`The sum of [[NumOne]] and [[NumTwo]] is ${app.add(NumOne, NumTwo)}`);
       }
     },
     //...
@@ -68,13 +68,14 @@ violet.addDecision({
 And using the Conversation Language:
 ```xml
 <decision>
-  <ask>...</ask>
+  <prompt>What two numbers would you like me to add</prompt>
   <choice>
-    <expecting>...</expecting>
-    <say>...</say>
+    <expecting>[[NumOne]] and [[NumTwo]]</expecting>
+    <say>The sum of [[NumOne]] and [[NumTwo]] is [[app.add(NumOne, NumTwo)]]</say>
   </choice>
   <choice>
-    ...
+    <expecting>Cancel</expecting>
+    <say>Canceling Addition</say>
   </choice>
   ...
 </decision>
